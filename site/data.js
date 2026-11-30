@@ -1,5 +1,5 @@
 window.SOCCER_DATA = {
- "updated": "2026-11-29T23:51-05:00",
+ "updated": "2026-11-29T23:58-05:00",
  "teams": [
   {
    "id": "86",
