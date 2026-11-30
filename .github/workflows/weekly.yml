@@ -1,0 +1,93 @@
+# Every Thursday at 4:00 PM Eastern: fetch the weekend's matches, send the email,
+# and update the website. Runs on GitHub, so the Mac doesn't need to be on.
+#
+# GitHub cron is in UTC and doesn't know about daylight saving, so there are two
+# schedules (one for EDT, one for EST); the "gate" job lets only the right one through.
+# Both start at 3:30 PM Eastern to absorb GitHub's start delays, then wait until 4:00.
+
+name: Weekly email
+
+on:
+  schedule:
+    - cron: "30 19 * * 4"   # 3:30 PM EDT (summer)
+    - cron: "30 20 * * 4"   # 3:30 PM EST (winter)
+  workflow_dispatch:
+    inputs:
+      test:
+        description: "Mark the email as [Test]"
+        type: boolean
+        default: true
+  push:
+    branches: [main]
+    paths: ["site/**", "fetch_matches.py"]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: weekly
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    outputs:
+      go: ${{ steps.check.outputs.go }}
+    steps:
+      - id: check
+        run: |
+          go=true
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            want="30 20 * * 4"
+            [ "$(TZ=America/Detroit date +%z)" = "-0400" ] && want="30 19 * * 4"
+            [ "${{ github.event.schedule }}" = "$want" ] || go=false
+          fi
+          echo "go=$go" >> "$GITHUB_OUTPUT"
+
+  run:
+    needs: gate
+    if: needs.gate.outputs.go == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Wait until 4:00 PM Eastern
+        if: github.event_name == 'schedule'
+        run: while [ "$(TZ=America/Detroit date +%H%M)" -lt 1600 ]; do sleep 20; done
+
+      - name: Send email
+        if: github.event_name != 'push'
+        env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+        run: python send_email.py ${{ inputs.test && '--test' || '' }}
+
+      - name: Refresh data only
+        if: github.event_name == 'push'
+        run: python fetch_matches.py
+
+      # Committing the weekly data also keeps the repo "active", so GitHub
+      # never auto-disables the schedule (it does that after 60 quiet days).
+      - name: Save data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add site/data.js
+          git diff --cached --quiet || { git commit -q -m "Update matches"; git push -q; }
+
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v5

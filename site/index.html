@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Weekend Soccer</title>
+<meta name="theme-color" content="#07090d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Soccer">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #07090d;
+    --panel: #10141b;
+    --panel-2: #161b24;
+    --line: #232a36;
+    --text: #eef2f7;
+    --muted: #8b95a7;
+    --dim: #5b6576;
+    --accent: #c6f432;
+    --accent-ink: #0b0f05;
+    --live: #ff3b4e;
+    --win: #2fd47a;
+    --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 15px/1.45 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  /* floodlight glow + faint pitch lines */
+  body::before {
+    content: "";
+    position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(900px 420px at 15% -10%, rgba(198,244,50,.10), transparent 60%),
+      radial-gradient(700px 380px at 100% 0%, rgba(80,140,255,.10), transparent 60%),
+      radial-gradient(circle at 50% 120%, transparent 0 220px, rgba(255,255,255,.025) 221px 223px, transparent 224px),
+      linear-gradient(90deg, transparent calc(50% - 1px), rgba(255,255,255,.025) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px));
+  }
+  .wrap {
+    max-width: 760px; margin: 0 auto; width: 100%;
+    padding: max(20px, env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom));
+  }
+
+  /* header */
+  header { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin: 8px 0 22px; }
+  .brand { font-family: var(--display); font-weight: 800; font-size: 38px; line-height: .9; letter-spacing: .01em; text-transform: uppercase; }
+  .brand span { color: var(--accent); display: block; }
+  .updated { font-size: 12px; color: var(--muted); text-align: right; line-height: 1.5; }
+  .updated b { color: var(--text); font-weight: 600; }
+  .pulse { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--win); margin-right: 5px; vertical-align: 1px; box-shadow: 0 0 0 0 rgba(47,212,122,.6); animation: pulse 2s infinite; }
+  .pulse.off { background: var(--dim); animation: none; }
+  @keyframes pulse { 70% { box-shadow: 0 0 0 7px rgba(47,212,122,0); } 100% { box-shadow: 0 0 0 0 rgba(47,212,122,0); } }
+
+  /* next-up hero */
+  .hero {
+    position: relative; overflow: hidden;
+    border-radius: 22px; padding: 20px;
+    background: linear-gradient(135deg, var(--c1, #1b2230) 0%, #0d1117 55%, var(--c2, #1b2230) 140%);
+    border: 1px solid rgba(255,255,255,.08);
+    margin-bottom: 22px;
+  }
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,9,13,.15), rgba(7,9,13,.55)); pointer-events: none; }
+  .hero > * { position: relative; z-index: 1; }
+  .eyebrow { font-family: var(--display); font-weight: 700; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+  .hero-teams { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); align-items: center; gap: 10px; margin: 14px 0 12px; }
+  .hero-team { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; min-width: 0; }
+  .hero-team img { width: 64px; height: 64px; object-fit: contain; filter: drop-shadow(0 6px 14px rgba(0,0,0,.5)); }
+  .hero-team div { font-family: var(--display); font-weight: 700; font-size: 20px; line-height: 1.05; text-transform: uppercase; overflow-wrap: anywhere; }
+  .hero-vs { font-family: var(--display); font-weight: 800; font-size: 15px; color: var(--muted); letter-spacing: .1em; }
+  .hero-vs.score { font-size: 40px; color: var(--text); letter-spacing: 0; }
+  .countdown { display: flex; justify-content: center; gap: 8px; margin: 4px 0 12px; }
+  .countdown div { min-width: 58px; padding: 6px 4px 4px; border-radius: 10px; background: rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.07); text-align: center; }
+  .countdown b { display: block; font-family: var(--display); font-weight: 700; font-size: 26px; line-height: 1; font-variant-numeric: tabular-nums; }
+  .countdown small { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+  .hero-meta { text-align: center; font-size: 13px; color: #c3cad6; }
+  .hero-meta strong { color: var(--text); }
+
+  /* team filter */
+  .section-label { font-family: var(--display); font-weight: 700; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; display: flex; justify-content: space-between; }
+  .section-label button { all: unset; cursor: pointer; color: var(--accent); }
+  .teams { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin-bottom: 22px; }
+  .team-btn {
+    all: unset; cursor: pointer; position: relative;
+    display: flex; flex-direction: column; align-items: center; gap: 5px;
+    padding: 10px 2px 8px; border-radius: 14px; min-width: 0;
+    background: var(--panel); border: 1px solid var(--line);
+    transition: transform .15s, border-color .15s, opacity .15s, background .15s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .team-btn:hover { transform: translateY(-2px); }
+  .team-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .team-btn img { width: 34px; height: 34px; object-fit: contain; }
+  .team-btn span { font-size: 10px; font-weight: 600; color: var(--muted); text-align: center; line-height: 1.15; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0 2px; }
+  .team-btn.on { border-color: var(--tc); background: color-mix(in srgb, var(--tc) 14%, var(--panel)); }
+  .team-btn.on span { color: var(--text); }
+  .team-btn .abbr { display: none; font-family: var(--display); font-size: 13px; font-weight: 700; letter-spacing: .04em; }
+  .filtering .team-btn:not(.on) { opacity: .4; }
+  .team-btn .dot { position: absolute; top: 7px; right: 7px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .team-btn .dot.none { background: var(--dim); }
+
+  /* weekend tabs */
+  .tabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -16px 18px; padding: 2px 16px; scroll-snap-type: x proximity; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    all: unset; cursor: pointer; flex: 0 0 auto; scroll-snap-align: start;
+    padding: 9px 14px 8px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line);
+    text-align: center; -webkit-tap-highlight-color: transparent;
+  }
+  .tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .tab b { display: block; font-family: var(--display); font-weight: 700; font-size: 17px; line-height: 1.05; text-transform: uppercase; white-space: nowrap; }
+  .tab small { font-size: 11px; color: var(--muted); white-space: nowrap; }
+  .tab.active { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .tab.active small { color: rgba(11,15,5,.7); }
+
+  /* day groups */
+  .day { margin-bottom: 22px; }
+  .day-head {
+    position: sticky; top: 0; z-index: 5;
+    display: flex; align-items: baseline; gap: 10px;
+    padding: 10px 0 8px; margin-bottom: 4px;
+    background: linear-gradient(var(--bg) 70%, transparent);
+  }
+  .day-head h2 { margin: 0; font-family: var(--display); font-weight: 800; font-size: 26px; line-height: 1; text-transform: uppercase; letter-spacing: .01em; }
+  .day-head span { font-size: 13px; color: var(--muted); }
+  .day-head em { margin-left: auto; font-style: normal; font-size: 12px; color: var(--dim); }
+
+  /* match card */
+  .match {
+    position: relative; display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 0;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 18px;
+    overflow: hidden; margin-bottom: 10px;
+    animation: rise .35s ease both;
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(6px); } }
+  .match::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--stripe, var(--accent)); }
+  .kick {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 14px 6px 14px 10px; border-right: 1px solid var(--line); background: var(--panel-2);
+  }
+  .kick b { font-family: var(--display); font-weight: 700; font-size: 26px; line-height: 1; font-variant-numeric: tabular-nums; }
+  .kick small { font-size: 11px; font-weight: 600; color: var(--muted); letter-spacing: .06em; margin-top: 3px; }
+  .kick .tbd { font-size: 17px; color: var(--muted); }
+  .kick .live { font-family: var(--display); font-weight: 700; font-size: 13px; letter-spacing: .08em; color: #fff; background: var(--live); padding: 2px 7px; border-radius: 6px; animation: blink 1.6s infinite; }
+  .kick .ft { font-family: var(--display); font-weight: 700; font-size: 18px; color: var(--muted); letter-spacing: .06em; }
+  @keyframes blink { 50% { opacity: .55; } }
+  .body { padding: 12px 14px 12px; min-width: 0; }
+  .comp { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 8px; }
+  .pill { font-size: 10.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; background: #1e2532; color: #c3cad6; white-space: nowrap; }
+  .pill.ucl { background: #10225c; color: #b9c8ff; }
+  .pill.cup { background: #3a2a08; color: #ffd27a; }
+  .pill.big { background: var(--accent); color: var(--accent-ink); }
+  .side { display: flex; align-items: center; gap: 10px; padding: 3px 0; }
+  .side img { width: 26px; height: 26px; object-fit: contain; flex: none; }
+  .side .nm { flex: 1; min-width: 0; font-weight: 500; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .side.mine .nm { color: var(--text); font-weight: 700; }
+  .side .ha { font-size: 10px; font-weight: 700; letter-spacing: .06em; color: var(--dim); }
+  .side .sc { font-family: var(--display); font-weight: 700; font-size: 22px; min-width: 22px; text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+  .side .sc.w { color: var(--text); }
+  .where { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 9px; padding-top: 9px; border-top: 1px dashed var(--line); font-size: 12.5px; color: var(--muted); }
+  .where span { display: inline-flex; align-items: center; gap: 5px; min-width: 0; }
+  .where svg { width: 14px; height: 14px; flex: none; opacity: .8; }
+  .tv { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+  .tv i { font-style: normal; font-size: 11px; font-weight: 600; padding: 1px 6px; border-radius: 5px; border: 1px solid var(--line); color: #c3cad6; }
+
+  .empty { text-align: center; padding: 40px 16px; border: 1px dashed var(--line); border-radius: 18px; color: var(--muted); }
+  .empty b { display: block; font-family: var(--display); font-size: 24px; text-transform: uppercase; color: var(--text); margin-bottom: 4px; }
+  .off { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 14px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+  .off img { width: 20px; height: 20px; object-fit: contain; opacity: .55; filter: grayscale(.6); }
+  .off .t { display: inline-flex; align-items: center; gap: 5px; }
+  .errors { color: #ff8a95; font-size: 12px; margin-top: 12px; }
+  footer { margin-top: 30px; font-size: 12px; color: var(--dim); text-align: center; line-height: 1.6; }
+  footer a { color: var(--muted); }
+
+  @media (max-width: 420px) {
+    .brand { font-size: 32px; }
+    .teams { gap: 4px; }
+    .team-btn img { width: 28px; height: 28px; }
+    .team-btn .full { display: none; }
+    .team-btn .abbr { display: block; }
+    .match { grid-template-columns: 66px minmax(0, 1fr); }
+    .kick b { font-size: 23px; }
+    .hero-team img { width: 52px; height: 52px; }
+    .hero-team div { font-size: 17px; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">Weekend<span>Soccer</span></div>
+    <div class="updated" id="updated"></div>
+  </header>
+  <section class="hero" id="hero" hidden></section>
+  <div class="section-label"><span>My teams</span><button id="clear" hidden>Show all</button></div>
+  <div class="teams" id="teams"></div>
+  <nav class="tabs" id="tabs"></nav>
+  <main id="list"></main>
+  <div class="errors" id="errors"></div>
+  <footer>All times Eastern · Fri, Sat &amp; Sun matches in every competition<br>Data from <a href="https://www.espn.com/soccer/">ESPN</a> · Updates live</footer>
+</div>
+<script src="data.js"></script>
+<script>
+(() => {
+  const TZ = "America/Detroit";
+  const data = window.SOCCER_DATA || { teams: [], weekends: [], errors: [] };
+  const TEAMS = data.teams;
+  const MINE = new Set(TEAMS.map(t => t.id));
+  const API = id => `https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/${id}/schedule`;
+  const LOGO = id => `https://a.espncdn.com/i/teamlogos/soccer/500/${id}.png`;
+
+  let matches = new Map();
+  data.weekends.forEach(w => w.matches.forEach(m => matches.set(m.id, m)));
+  let filter = new Set(load("filter", []));
+  let activeFriday = null;
+  let liveOk = null;
+
+  function load(k, d) { try { return JSON.parse(localStorage.getItem("ws-" + k)) ?? d; } catch { return d; } }
+  function save(k, v) { try { localStorage.setItem("ws-" + k, JSON.stringify(v)); } catch {} }
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  // --- dates in Eastern time ---
+  const fmt = (d, o) => new Intl.DateTimeFormat("en-US", { timeZone: TZ, ...o }).format(d);
+  const ymd = d => fmt(d, { year: "numeric", month: "2-digit", day: "2-digit" }).replace(/(\d+)\/(\d+)\/(\d+)/, "$3-$1-$2");
+  const addDays = (iso, n) => { const d = new Date(iso + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+  const weekday = iso => new Date(iso + "T12:00:00Z").getUTCDay(); // 0 Sun..6 Sat
+  function fridayOf(iso) { const w = weekday(iso); return addDays(iso, w === 0 ? -2 : w === 6 ? -1 : 5 - w); }
+  const todayIso = () => ymd(new Date());
+  function currentFriday() { // this weekend if Fri–Sun, else the coming one
+    const t = todayIso(), w = weekday(t);
+    return (w === 5 || w === 6 || w === 0) ? fridayOf(t) : addDays(t, 5 - w);
+  }
+  function rangeLabel(fri) {
+    const f = new Date(fri + "T12:00:00Z"), s = new Date(addDays(fri, 2) + "T12:00:00Z");
+    const o = { timeZone: "UTC", month: "short", day: "numeric" };
+    const a = new Intl.DateTimeFormat("en-US", o).format(f);
+    return f.getUTCMonth() === s.getUTCMonth() ? `${a}–${s.getUTCDate()}` : `${a} – ${new Intl.DateTimeFormat("en-US", o).format(s)}`;
+  }
+
+  // --- live refresh from ESPN (same shape as fetch_matches.py) ---
+  function parseEvent(e) {
+    const c = e.competitions[0], v = c.venue || {}, a = v.address || {};
+    const kick = new Date(e.date);
+    const side = {};
+    for (const comp of c.competitors) {
+      const t = comp.team, s = comp.score;
+      let score = s && typeof s === "object" ? s.displayValue : s;
+      if (score != null && score !== "" && s && s.shootoutScore != null) score = `${score} (${s.shootoutScore})`;
+      side[comp.homeAway] = {
+        id: t.id, name: (TEAMS.find(x => x.id === t.id) || {}).name || t.displayName, abbr: t.abbreviation || "",
+        logo: LOGO(t.id), mine: MINE.has(t.id), score: score === "" ? null : score ?? null, winner: comp.winner ?? null,
+      };
+    }
+    const st = (c.status || {}).type || {};
+    return {
+      id: e.id, kickoff: kick.toISOString(), date: ymd(kick), timeKnown: c.timeValid !== false,
+      competition: (e.league || {}).name || "", home: side.home, away: side.away,
+      venue: v.fullName || "", city: [a.city, a.country].filter(Boolean).join(", "),
+      tv: [...new Set((c.broadcasts || []).map(b => (b.media || {}).shortName).filter(Boolean))],
+      status: st.name || "", statusText: st.shortDetail || "", finished: !!st.completed,
+      clock: (c.status || {}).displayClock || "",
+    };
+  }
+  async function refresh() {
+    try {
+      const urls = TEAMS.flatMap(t => [API(t.id), API(t.id) + "?fixture=true"]);
+      const res = await Promise.all(urls.map(u => fetch(u).then(r => { if (!r.ok) throw r.status; return r.json(); })));
+      const lo = addDays(currentFriday(), -7), hi = addDays(currentFriday(), 30);
+      const next = new Map();
+      res.forEach(d => (d.events || []).forEach(e => { const m = parseEvent(e); if (m.date >= lo && m.date <= hi) next.set(m.id, m); }));
+      matches = next; liveOk = new Date();
+    } catch (err) { liveOk = false; }
+    render();
+  }
+
+  // --- rendering ---
+  const isLive = m => m.status === "STATUS_IN_PROGRESS" || m.status === "STATUS_HALFTIME" || m.status === "STATUS_FIRST_HALF" || m.status === "STATUS_SECOND_HALF" || m.status === "STATUS_EXTRA_TIME";
+  const teamColor = id => (TEAMS.find(t => t.id === id) || {}).color;
+  const visible = m => !filter.size || filter.has(m.home.id) || filter.has(m.away.id);
+  function weekendMatches(fri) {
+    const days = [fri, addDays(fri, 1), addDays(fri, 2)];
+    return [...matches.values()].filter(m => days.includes(m.date)).sort((a, b) => a.kickoff.localeCompare(b.kickoff));
+  }
+  function compClass(c) {
+    if (/champions|europa|conference/i.test(c)) return "ucl";
+    if (/cup|copa|kupa|shield|super ?cup/i.test(c)) return "cup";
+    return "";
+  }
+  const icon = {
+    pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+    tv: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="m8 2 4 4 4-4"/></svg>',
+  };
+  function timeParts(m) {
+    const d = new Date(m.kickoff);
+    const s = fmt(d, { hour: "numeric", minute: "2-digit" }); // "3:00 PM"
+    const [t, ap] = s.split(" ");
+    return { t, ap };
+  }
+  function matchCard(m, i) {
+    const mineIds = [m.home, m.away].filter(s => s.mine).map(s => s.id);
+    const big = mineIds.length === 2;
+    const stripe = big ? `linear-gradient(${teamColor(mineIds[0])} 50%, ${teamColor(mineIds[1])} 50%)` : teamColor(mineIds[0]) || "var(--accent)";
+    const started = m.finished || isLive(m);
+    let kick;
+    if (isLive(m)) kick = `<span class="live">LIVE</span><small>${esc(m.status === "STATUS_HALFTIME" ? "HT" : m.clock || m.statusText)}</small>`;
+    else if (m.finished) kick = `<span class="ft">${esc(m.statusText || "FT")}</span>`;
+    else if (/POSTPONED|CANCELED|SUSPENDED/.test(m.status)) kick = `<span class="ft">${esc(m.statusText || "PPD")}</span>`;
+    else if (!m.timeKnown) kick = `<b class="tbd">TBD</b><small>TIME</small>`;
+    else { const p = timeParts(m); kick = `<b>${p.t}</b><small>${p.ap} ET</small>`; }
+    const side = (s, ha) => {
+      const win = m.finished && s.winner;
+      return `<div class="side${s.mine ? " mine" : ""}">
+        <img src="${esc(s.logo)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
+        <span class="nm">${esc(s.name)}</span>
+        ${started && s.score != null ? `<span class="sc${win ? " w" : ""}">${esc(s.score)}</span>` : `<span class="ha">${ha}</span>`}
+      </div>`;
+    };
+    return `<article class="match" style="--stripe:${stripe};animation-delay:${i * 35}ms">
+      <div class="kick">${kick}</div>
+      <div class="body">
+        <div class="comp">
+          ${big ? '<span class="pill big">★ Big match</span>' : ""}
+          <span class="pill ${compClass(m.competition)}">${esc(m.competition)}</span>
+        </div>
+        ${side(m.home, "HOME")}
+        ${side(m.away, "AWAY")}
+        <div class="where">
+          ${m.venue ? `<span>${icon.pin}${esc(m.venue)}${m.city ? `, ${esc(m.city)}` : ""}</span>` : ""}
+          <span>${icon.tv}${m.tv.length ? `<span class="tv">${m.tv.map(t => `<i>${esc(t)}</i>`).join("")}</span>` : "TV not listed yet"}</span>
+        </div>
+      </div>
+    </article>`;
+  }
+
+  let heroKey = "";
+  function renderHero(tickOnly) {
+    const hero = document.getElementById("hero");
+    const now = Date.now();
+    const all = [...matches.values()].filter(visible).sort((a, b) => a.kickoff.localeCompare(b.kickoff));
+    const m = all.find(isLive) || all.find(x => !x.finished && new Date(x.kickoff).getTime() > now - 3 * 3600e3 && !/POSTPONED|CANCELED/.test(x.status));
+    if (!m) { hero.hidden = true; heroKey = ""; return; }
+    hero.hidden = false;
+    const key = m.id + m.status + m.home.score + m.away.score;
+    const c1 = teamColor(m.home.id) || "#1b2230", c2 = teamColor(m.away.id) || "#1b2230";
+    hero.style.setProperty("--c1", c1 + "55"); hero.style.setProperty("--c2", c2 + "55");
+    const live = isLive(m);
+    const day = fmt(new Date(m.kickoff), { weekday: "long", month: "short", day: "numeric" });
+    const time = m.timeKnown ? fmt(new Date(m.kickoff), { hour: "numeric", minute: "2-digit" }) + " ET" : "time TBD";
+    const ms = Math.max(0, new Date(m.kickoff).getTime() - now);
+    const units = [["days", 86400e3], ["hrs", 3600e3], ["min", 60e3], ["sec", 1e3]];
+    let rest = ms;
+    const cd = units.map(([l, u]) => { const v = Math.floor(rest / u); rest -= v * u; return `<div><b>${String(v).padStart(2, "0")}</b><small>${l}</small></div>`; }).join("");
+    if (tickOnly === true && key === heroKey) { const el = document.getElementById("cd"); if (el) el.innerHTML = cd; return; }
+    heroKey = key;
+    hero.innerHTML = `
+      <div class="eyebrow">${live ? "● Live now" : "Next kickoff"}</div>
+      <div class="hero-teams">
+        <div class="hero-team"><img src="${esc(m.home.logo)}" alt=""><div>${esc(m.home.name)}</div></div>
+        <div class="hero-vs${live ? " score" : ""}">${live ? `${esc(m.home.score ?? 0)}–${esc(m.away.score ?? 0)}` : "VS"}</div>
+        <div class="hero-team"><img src="${esc(m.away.logo)}" alt=""><div>${esc(m.away.name)}</div></div>
+      </div>
+      ${live ? "" : `<div class="countdown" id="cd">${cd}</div>`}
+      <div class="hero-meta"><strong>${esc(day)} · ${esc(time)}</strong><br>${esc(m.venue)}${m.city ? ", " + esc(m.city) : ""} · ${esc(m.competition)}</div>`;
+  }
+
+  function renderTeams(fri) {
+    const playing = new Set(weekendMatches(fri).flatMap(m => [m.home.id, m.away.id]));
+    const el = document.getElementById("teams");
+    el.classList.toggle("filtering", filter.size > 0);
+    el.innerHTML = TEAMS.map(t => `
+      <button class="team-btn${filter.has(t.id) ? " on" : ""}" data-id="${t.id}" style="--tc:${t.color}" aria-pressed="${filter.has(t.id)}" title="${esc(t.name)}${playing.has(t.id) ? " plays" : " has no match"} this weekend">
+        <span class="dot${playing.has(t.id) ? "" : " none"}"></span>
+        <img src="${esc(t.logo)}" alt="">
+        <span class="full">${esc(t.short)}</span><span class="abbr">${esc(t.abbr || t.short)}</span>
+      </button>`).join("");
+    document.getElementById("clear").hidden = !filter.size;
+  }
+
+  function renderTabs() {
+    const cur = currentFriday();
+    const fridays = [-1, 0, 1, 2, 3].map(i => addDays(cur, i * 7));
+    if (!fridays.includes(activeFriday)) activeFriday = cur;
+    const names = ["Last weekend", "This weekend", "Next weekend", "In 2 weeks", "In 3 weeks"];
+    document.getElementById("tabs").innerHTML = fridays.map((f, i) => `
+      <button class="tab${f === activeFriday ? " active" : ""}" data-f="${f}">
+        <b>${names[i]}</b><small>${rangeLabel(f)} · ${weekendMatches(f).filter(visible).length} games</small>
+      </button>`).join("");
+  }
+
+  function renderList() {
+    const list = weekendMatches(activeFriday).filter(visible);
+    const el = document.getElementById("list");
+    const all = weekendMatches(activeFriday);
+    const playing = new Set(all.flatMap(m => [m.home.id, m.away.id]));
+    const off = TEAMS.filter(t => !playing.has(t.id) && (!filter.size || filter.has(t.id)));
+    let html = "";
+    if (!list.length) {
+      html = `<div class="empty"><b>No matches</b>${filter.size ? "None of the selected teams play" : "None of your teams play"} this weekend.</div>`;
+    } else {
+      let i = 0;
+      for (let d = 0; d < 3; d++) {
+        const iso = addDays(activeFriday, d);
+        const dm = list.filter(m => m.date === iso);
+        if (!dm.length) continue;
+        const dt = new Date(iso + "T12:00:00Z");
+        html += `<section class="day"><div class="day-head">
+          <h2>${new Intl.DateTimeFormat("en-US", { timeZone: "UTC", weekday: "long" }).format(dt)}</h2>
+          <span>${new Intl.DateTimeFormat("en-US", { timeZone: "UTC", month: "long", day: "numeric" }).format(dt)}</span>
+          <em>${dm.length} ${dm.length === 1 ? "match" : "matches"}</em></div>
+          ${dm.map(m => matchCard(m, i++)).join("")}</section>`;
+      }
+    }
+    if (off.length && list.length) {
+      html += `<div class="off"><strong style="color:var(--text);font-weight:600">No match:</strong>${off.map(t => `<span class="t"><img src="${esc(t.logo)}" alt="">${esc(t.short)}</span>`).join("")}</div>`;
+    }
+    el.innerHTML = html;
+  }
+
+  function renderUpdated() {
+    const el = document.getElementById("updated");
+    if (liveOk instanceof Date) el.innerHTML = `<span class="pulse"></span><b>Live</b><br>refreshed ${fmt(liveOk, { hour: "numeric", minute: "2-digit" })}`;
+    else el.innerHTML = `<span class="pulse off"></span>Updated<br><b>${data.updated ? fmt(new Date(data.updated), { weekday: "short", hour: "numeric", minute: "2-digit" }) : "—"}</b>`;
+    document.getElementById("errors").textContent = liveOk === false && data.errors?.length ? "Could not load: " + data.errors.join("; ") : "";
+  }
+
+  function render() { renderTabs(); renderTeams(activeFriday); renderList(); renderHero(); renderUpdated(); }
+
+  document.getElementById("tabs").addEventListener("click", e => {
+    const b = e.target.closest(".tab"); if (!b) return;
+    activeFriday = b.dataset.f; renderTabs(); renderTeams(activeFriday); renderList();
+  });
+  document.getElementById("teams").addEventListener("click", e => {
+    const b = e.target.closest(".team-btn"); if (!b) return;
+    const id = b.dataset.id; filter.has(id) ? filter.delete(id) : filter.add(id);
+    save("filter", [...filter]); render();
+  });
+  document.getElementById("clear").addEventListener("click", () => { filter.clear(); save("filter", []); render(); });
+
+  render();
+  refresh();
+  // tick the countdown every second; refresh data every minute while a match is live, else every 10 min
+  setInterval(() => renderHero(true), 1000);
+  let lastFetch = Date.now();
+  setInterval(() => {
+    if (document.hidden) return;
+    const anyLive = [...matches.values()].some(m => isLive(m) || (!m.finished && Math.abs(new Date(m.kickoff) - Date.now()) < 15 * 60e3));
+    if (Date.now() - lastFetch >= (anyLive ? 60e3 : 600e3)) { lastFetch = Date.now(); refresh(); }
+  }, 15e3);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
+})();
+</script>
+</body>
+</html>
