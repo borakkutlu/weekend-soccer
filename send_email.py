@@ -22,7 +22,7 @@ from datetime import datetime, timedelta
 from email.message import EmailMessage
 from pathlib import Path
 
-from fetch_matches import (LOGO_URL, SITE_DIR, TEAMS, collect, pretty_time, upcoming_weekends,
+from fetch_matches import (LOGO_URL, SITE_DIR, TEAMS, TZ, collect, pretty_time, upcoming_weekends,
                            weekend_label, weekend_matches, write_site_data, WEEKENDS)
 
 # No addresses in this file: the repo is public.
@@ -242,7 +242,7 @@ def publish_site():
 
 
 def main():
-    print(f"--- {datetime.now():%Y-%m-%d %H:%M}")
+    print(f"--- {datetime.now(TZ):%Y-%m-%d %H:%M %Z}")
     weekends = upcoming_weekends(WEEKENDS)
     matches, errors = collect()
     write_site_data(weekends, matches, errors)
