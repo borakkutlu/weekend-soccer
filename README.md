@@ -1,6 +1,6 @@
 # Weekend Soccer
 
-Every Thursday at 4:00 PM, emails you the weekend's matches (Friday, Saturday, Sunday) for:
+Every Thursday at 12:00 PM (noon), emails you the weekend's matches (Friday, Saturday, Sunday) for:
 
 Real Madrid · Arsenal · Manchester United · Manchester City · Liverpool · Chelsea · Fenerbahçe
 
@@ -11,13 +11,13 @@ Website / iPhone app: https://borakkutlu.github.io/weekend-soccer/
 
 ## How it works
 
-It runs on **GitHub Actions**, so your Mac doesn't need to be on. Every **Thursday at 4:00 PM Eastern**, GitHub:
+It runs on **GitHub Actions**, so your Mac doesn't need to be on. Every **Thursday at 12:00 PM (noon) Eastern**, GitHub:
 
 1. Fetches the schedules from ESPN for all 7 teams.
 2. Emails this weekend's matches to you.
 3. Updates the website.
 
-GitHub's scheduled jobs can start a few minutes late, so the workflow starts at 3:30 and waits until 4:00.
+GitHub's scheduled jobs can start a few minutes late, so the workflow starts at 11:30 and waits until noon.
 It's rare, but on a very busy day GitHub can start it late enough that the email arrives a bit after 4.
 
 The website also refreshes itself live from ESPN whenever it's open, with live scores during matches,

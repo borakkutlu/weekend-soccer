@@ -1,16 +1,16 @@
-# Every Thursday at 4:00 PM Eastern: fetch the weekend's matches, send the email,
+# Every Thursday at 12:00 PM (noon) Eastern: fetch the weekend's matches, send the email,
 # and update the website. Runs on GitHub, so the Mac doesn't need to be on.
 #
 # GitHub cron is in UTC and doesn't know about daylight saving, so there are two
 # schedules (one for EDT, one for EST); the "gate" job lets only the right one through.
-# Both start at 3:30 PM Eastern to absorb GitHub's start delays, then wait until 4:00.
+# Both start at 11:30 AM Eastern to absorb GitHub's start delays, then wait until noon.
 
 name: Weekly email
 
 on:
   schedule:
-    - cron: "30 19 * * 4"   # 3:30 PM EDT (summer)
-    - cron: "30 20 * * 4"   # 3:30 PM EST (winter)
+    - cron: "30 15 * * 4"   # 11:30 AM EDT (summer)
+    - cron: "30 16 * * 4"   # 11:30 AM EST (winter)
   workflow_dispatch:
     inputs:
       test:
@@ -40,8 +40,8 @@ jobs:
         run: |
           go=true
           if [ "${{ github.event_name }}" = "schedule" ]; then
-            want="30 20 * * 4"
-            [ "$(TZ=America/Detroit date +%z)" = "-0400" ] && want="30 19 * * 4"
+            want="30 16 * * 4"
+            [ "$(TZ=America/Detroit date +%z)" = "-0400" ] && want="30 15 * * 4"
             [ "${{ github.event.schedule }}" = "$want" ] || go=false
           fi
           echo "go=$go" >> "$GITHUB_OUTPUT"
@@ -60,9 +60,9 @@ jobs:
         with:
           python-version: "3.13"
 
-      - name: Wait until 4:00 PM Eastern
+      - name: Wait until noon Eastern
         if: github.event_name == 'schedule'
-        run: while [ "$(TZ=America/Detroit date +%H%M)" -lt 1600 ]; do sleep 20; done
+        run: while [ "$(TZ=America/Detroit date +%H%M)" -lt 1200 ]; do sleep 20; done
 
       - name: Send email
         if: github.event_name != 'push'
