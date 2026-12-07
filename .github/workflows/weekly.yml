@@ -62,7 +62,10 @@ jobs:
 
       - name: Wait until noon Eastern
         if: github.event_name == 'schedule'
-        run: while [ "$(TZ=America/Detroit date +%H%M)" -lt 1200 ]; do sleep 20; done
+        # Only wait while it's still Thursday morning. If GitHub starts the job late
+        # (it once started ~14 hours late, on Friday morning), send right away
+        # instead of waiting for "noon" on the wrong day and hitting the 6-hour limit.
+        run: while [ "$(TZ=America/Detroit date +%u)" = 4 ] && [ "$(TZ=America/Detroit date +%H%M)" -lt 1200 ]; do sleep 20; done
 
       - name: Send email
         if: github.event_name != 'push'
