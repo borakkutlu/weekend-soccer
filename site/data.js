@@ -1,5 +1,5 @@
 window.SOCCER_DATA = {
- "updated": "2026-12-07T14:33-05:00",
+ "updated": "2026-12-11T03:09-05:00",
  "teams": [
   {
    "id": "86",
@@ -293,7 +293,10 @@ window.SOCCER_DATA = {
      },
      "venue": "Anfield",
      "city": "Liverpool, England",
-     "tv": [],
+     "tv": [
+      "USA Net",
+      "Tele"
+     ],
      "status": "STATUS_SCHEDULED",
      "statusText": "12/12 - 10:00 AM EST",
      "finished": false
@@ -324,7 +327,10 @@ window.SOCCER_DATA = {
      },
      "venue": "Etihad Stadium",
      "city": "Manchester, England",
-     "tv": [],
+     "tv": [
+      "NBC",
+      "Tele"
+     ],
      "status": "STATUS_SCHEDULED",
      "statusText": "12/12 - 12:30 PM EST",
      "finished": false
@@ -355,7 +361,9 @@ window.SOCCER_DATA = {
      },
      "venue": "Emirates Stadium",
      "city": "London, England",
-     "tv": [],
+     "tv": [
+      "Peacock"
+     ],
      "status": "STATUS_SCHEDULED",
      "statusText": "12/13 - 9:00 AM EST",
      "finished": false
@@ -417,7 +425,9 @@ window.SOCCER_DATA = {
      },
      "venue": "Selhurst Park",
      "city": "London, England",
-     "tv": [],
+     "tv": [
+      "USA Net"
+     ],
      "status": "STATUS_SCHEDULED",
      "statusText": "12/13 - 2:00 PM EST",
      "finished": false
