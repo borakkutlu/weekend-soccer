@@ -1,5 +1,5 @@
 window.SOCCER_DATA = {
- "updated": "2026-12-11T03:09-05:00",
+ "updated": "2026-12-17T15:41-05:00",
  "teams": [
   {
    "id": "86",
@@ -60,210 +60,6 @@ window.SOCCER_DATA = {
  ],
  "weekends": [
   {
-   "friday": "2026-12-04",
-   "label": "Dec 4–6",
-   "matches": [
-    {
-     "id": "401879213",
-     "kickoff": "2026-12-05T07:30:00-05:00",
-     "date": "2026-12-05",
-     "timeKnown": true,
-     "competition": "English Premier League",
-     "home": {
-      "id": "363",
-      "name": "Chelsea",
-      "abbr": "CHE",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/363.png",
-      "mine": true,
-      "score": "3",
-      "winner": true
-     },
-     "away": {
-      "id": "364",
-      "name": "Liverpool",
-      "abbr": "LIV",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
-      "mine": true,
-      "score": "0",
-      "winner": false
-     },
-     "venue": "Stamford Bridge",
-     "city": "London, England",
-     "tv": [
-      "Peacock"
-     ],
-     "status": "STATUS_FULL_TIME",
-     "statusText": "FT",
-     "finished": true
-    },
-    {
-     "id": "401888234",
-     "kickoff": "2026-12-05T11:00:00-05:00",
-     "date": "2026-12-05",
-     "timeKnown": true,
-     "competition": "Turkish Super Lig",
-     "home": {
-      "id": "7914",
-      "name": "Istanbul Basaksehir",
-      "abbr": "IBFK",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7914.png",
-      "mine": false,
-      "score": "2",
-      "winner": false
-     },
-     "away": {
-      "id": "436",
-      "name": "Fenerbahçe",
-      "abbr": "FEN",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/436.png",
-      "mine": true,
-      "score": "2",
-      "winner": false
-     },
-     "venue": "Basaksehir Fatih Terim Stadium",
-     "city": "Istanbul, Türkiye",
-     "tv": [],
-     "status": "STATUS_FULL_TIME",
-     "statusText": "FT",
-     "finished": true
-    },
-    {
-     "id": "401879210",
-     "kickoff": "2026-12-05T11:35:00-05:00",
-     "date": "2026-12-05",
-     "timeKnown": true,
-     "competition": "English Premier League",
-     "home": {
-      "id": "360",
-      "name": "Manchester United",
-      "abbr": "MAN",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
-      "mine": true,
-      "score": "3",
-      "winner": true
-     },
-     "away": {
-      "id": "388",
-      "name": "Coventry City",
-      "abbr": "COV",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/388.png",
-      "mine": false,
-      "score": "1",
-      "winner": false
-     },
-     "venue": "Old Trafford",
-     "city": "Manchester, England",
-     "tv": [
-      "Peacock"
-     ],
-     "status": "STATUS_FULL_TIME",
-     "statusText": "FT",
-     "finished": true
-    },
-    {
-     "id": "401879214",
-     "kickoff": "2026-12-05T15:00:00-05:00",
-     "date": "2026-12-05",
-     "timeKnown": true,
-     "competition": "English Premier League",
-     "home": {
-      "id": "337",
-      "name": "Brentford",
-      "abbr": "BRE",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png",
-      "mine": false,
-      "score": "1",
-      "winner": false
-     },
-     "away": {
-      "id": "382",
-      "name": "Manchester City",
-      "abbr": "MNC",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png",
-      "mine": true,
-      "score": "1",
-      "winner": false
-     },
-     "venue": "Gtech Community Stadium",
-     "city": "Brentford, England",
-     "tv": [
-      "Peacock"
-     ],
-     "status": "STATUS_FULL_TIME",
-     "statusText": "FT",
-     "finished": true
-    },
-    {
-     "id": "401882785",
-     "kickoff": "2026-12-06T10:15:00-05:00",
-     "date": "2026-12-06",
-     "timeKnown": true,
-     "competition": "Spanish LALIGA",
-     "home": {
-      "id": "93",
-      "name": "Athletic Club",
-      "abbr": "ATH",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/93.png",
-      "mine": false,
-      "score": "1",
-      "winner": false
-     },
-     "away": {
-      "id": "86",
-      "name": "Real Madrid",
-      "abbr": "RMA",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png",
-      "mine": true,
-      "score": "1",
-      "winner": false
-     },
-     "venue": "San Mamés",
-     "city": "Bilbao, Spain",
-     "tv": [
-      "ESPN Deportes",
-      "ESPN+"
-     ],
-     "status": "STATUS_FULL_TIME",
-     "statusText": "FT",
-     "finished": true
-    },
-    {
-     "id": "401879209",
-     "kickoff": "2026-12-06T11:30:00-05:00",
-     "date": "2026-12-06",
-     "timeKnown": true,
-     "competition": "English Premier League",
-     "home": {
-      "id": "367",
-      "name": "Tottenham Hotspur",
-      "abbr": "TOT",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/367.png",
-      "mine": false,
-      "score": "1",
-      "winner": false
-     },
-     "away": {
-      "id": "359",
-      "name": "Arsenal",
-      "abbr": "ARS",
-      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/359.png",
-      "mine": true,
-      "score": "1",
-      "winner": false
-     },
-     "venue": "Tottenham Hotspur Stadium",
-     "city": "London, England",
-     "tv": [
-      "NBC",
-      "Tele"
-     ],
-     "status": "STATUS_FULL_TIME",
-     "statusText": "FT",
-     "finished": true
-    }
-   ]
-  },
-  {
    "friday": "2026-12-11",
    "label": "Dec 11–13",
    "matches": [
@@ -279,7 +75,7 @@ window.SOCCER_DATA = {
       "abbr": "LIV",
       "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
       "mine": true,
-      "score": null,
+      "score": "0",
       "winner": false
      },
      "away": {
@@ -288,7 +84,7 @@ window.SOCCER_DATA = {
       "abbr": "LEE",
       "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png",
       "mine": false,
-      "score": null,
+      "score": "0",
       "winner": false
      },
      "venue": "Anfield",
@@ -297,9 +93,9 @@ window.SOCCER_DATA = {
       "USA Net",
       "Tele"
      ],
-     "status": "STATUS_SCHEDULED",
-     "statusText": "12/12 - 10:00 AM EST",
-     "finished": false
+     "status": "STATUS_FULL_TIME",
+     "statusText": "FT",
+     "finished": true
     },
     {
      "id": "401878742",
@@ -313,7 +109,7 @@ window.SOCCER_DATA = {
       "abbr": "MNC",
       "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png",
       "mine": true,
-      "score": null,
+      "score": "3",
       "winner": false
      },
      "away": {
@@ -322,7 +118,7 @@ window.SOCCER_DATA = {
       "abbr": "CHE",
       "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/363.png",
       "mine": true,
-      "score": null,
+      "score": "3",
       "winner": false
      },
      "venue": "Etihad Stadium",
@@ -331,9 +127,9 @@ window.SOCCER_DATA = {
       "NBC",
       "Tele"
      ],
-     "status": "STATUS_SCHEDULED",
-     "statusText": "12/12 - 12:30 PM EST",
-     "finished": false
+     "status": "STATUS_FULL_TIME",
+     "statusText": "FT",
+     "finished": true
     },
     {
      "id": "401878746",
@@ -347,8 +143,8 @@ window.SOCCER_DATA = {
       "abbr": "ARS",
       "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/359.png",
       "mine": true,
-      "score": null,
-      "winner": false
+      "score": "4",
+      "winner": true
      },
      "away": {
       "id": "349",
@@ -356,7 +152,7 @@ window.SOCCER_DATA = {
       "abbr": "BOU",
       "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png",
       "mine": false,
-      "score": null,
+      "score": "1",
       "winner": false
      },
      "venue": "Emirates Stadium",
@@ -364,9 +160,9 @@ window.SOCCER_DATA = {
      "tv": [
       "Peacock"
      ],
-     "status": "STATUS_SCHEDULED",
-     "statusText": "12/13 - 9:00 AM EST",
-     "finished": false
+     "status": "STATUS_FULL_TIME",
+     "statusText": "FT",
+     "finished": true
     },
     {
      "id": "401888223",
@@ -380,8 +176,8 @@ window.SOCCER_DATA = {
       "abbr": "FEN",
       "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/436.png",
       "mine": true,
-      "score": null,
-      "winner": false
+      "score": "3",
+      "winner": true
      },
      "away": {
       "id": "997",
@@ -389,15 +185,15 @@ window.SOCCER_DATA = {
       "abbr": "TRAB",
       "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/997.png",
       "mine": false,
-      "score": null,
+      "score": "1",
       "winner": false
      },
      "venue": "Şükrü Saracoğlu Stadium",
      "city": "Istanbul, Türkiye",
      "tv": [],
-     "status": "STATUS_SCHEDULED",
-     "statusText": "12/13 - 11:00 AM EST",
-     "finished": false
+     "status": "STATUS_FULL_TIME",
+     "statusText": "FT",
+     "finished": true
     },
     {
      "id": "401879207",
@@ -411,8 +207,8 @@ window.SOCCER_DATA = {
       "abbr": "CRY",
       "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/384.png",
       "mine": false,
-      "score": null,
-      "winner": false
+      "score": "2",
+      "winner": true
      },
      "away": {
       "id": "360",
@@ -420,7 +216,7 @@ window.SOCCER_DATA = {
       "abbr": "MAN",
       "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
       "mine": true,
-      "score": null,
+      "score": "1",
       "winner": false
      },
      "venue": "Selhurst Park",
@@ -428,9 +224,9 @@ window.SOCCER_DATA = {
      "tv": [
       "USA Net"
      ],
-     "status": "STATUS_SCHEDULED",
-     "statusText": "12/13 - 2:00 PM EST",
-     "finished": false
+     "status": "STATUS_FULL_TIME",
+     "statusText": "FT",
+     "finished": true
     },
     {
      "id": "401882769",
@@ -444,8 +240,8 @@ window.SOCCER_DATA = {
       "abbr": "RMA",
       "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png",
       "mine": true,
-      "score": null,
-      "winner": false
+      "score": "5",
+      "winner": true
      },
      "away": {
       "id": "97",
@@ -453,7 +249,7 @@ window.SOCCER_DATA = {
       "abbr": "OSA",
       "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/97.png",
       "mine": false,
-      "score": null,
+      "score": "0",
       "winner": false
      },
      "venue": "Santiago Bernabéu",
@@ -462,9 +258,9 @@ window.SOCCER_DATA = {
       "ESPN Deportes",
       "ESPN+"
      ],
-     "status": "STATUS_SCHEDULED",
-     "statusText": "12/13 - 3:00 PM EST",
-     "finished": false
+     "status": "STATUS_FULL_TIME",
+     "statusText": "FT",
+     "finished": true
     }
    ]
   },
@@ -529,7 +325,9 @@ window.SOCCER_DATA = {
      },
      "venue": "Etihad Stadium",
      "city": "Manchester, England",
-     "tv": [],
+     "tv": [
+      "Peacock"
+     ],
      "status": "STATUS_SCHEDULED",
      "statusText": "12/19 - 10:00 AM EST",
      "finished": false
@@ -560,7 +358,10 @@ window.SOCCER_DATA = {
      },
      "venue": "Anfield",
      "city": "Liverpool, England",
-     "tv": [],
+     "tv": [
+      "NBC",
+      "Tele"
+     ],
      "status": "STATUS_SCHEDULED",
      "statusText": "12/19 - 12:30 PM EST",
      "finished": false
@@ -591,7 +392,10 @@ window.SOCCER_DATA = {
      },
      "venue": "Emirates Stadium",
      "city": "London, England",
-     "tv": [],
+     "tv": [
+      "NBC",
+      "Tele"
+     ],
      "status": "STATUS_SCHEDULED",
      "statusText": "12/20 - 11:30 AM EST",
      "finished": false
@@ -948,6 +752,7 @@ window.SOCCER_DATA = {
      "venue": "Santiago Bernabéu",
      "city": "Madrid, Spain",
      "tv": [
+      "ESPN Deportes",
       "ESPN+"
      ],
      "status": "STATUS_SCHEDULED",
@@ -983,6 +788,169 @@ window.SOCCER_DATA = {
      "tv": [],
      "status": "STATUS_SCHEDULED",
      "statusText": "1/3 - 11:30 AM EST",
+     "finished": false
+    }
+   ]
+  },
+  {
+   "friday": "2027-01-08",
+   "label": "Jan 8–10",
+   "matches": [
+    {
+     "id": "401939126",
+     "kickoff": "2027-01-08T14:45:00-05:00",
+     "date": "2027-01-08",
+     "timeKnown": true,
+     "competition": "English FA Cup",
+     "home": {
+      "id": "387",
+      "name": "Bradford City",
+      "abbr": "BRA",
+      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/387.png",
+      "mine": false,
+      "score": null,
+      "winner": false
+     },
+     "away": {
+      "id": "359",
+      "name": "Arsenal",
+      "abbr": "ARS",
+      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/359.png",
+      "mine": true,
+      "score": null,
+      "winner": false
+     },
+     "venue": "Valley Parade",
+     "city": "Bradford, England",
+     "tv": [],
+     "status": "STATUS_SCHEDULED",
+     "statusText": "1/8 - 2:45 PM EST",
+     "finished": false
+    },
+    {
+     "id": "401939112",
+     "kickoff": "2027-01-09T12:15:00-05:00",
+     "date": "2027-01-09",
+     "timeKnown": true,
+     "competition": "English FA Cup",
+     "home": {
+      "id": "393",
+      "name": "Nottingham Forest",
+      "abbr": "NFO",
+      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/393.png",
+      "mine": false,
+      "score": null,
+      "winner": false
+     },
+     "away": {
+      "id": "364",
+      "name": "Liverpool",
+      "abbr": "LIV",
+      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
+      "mine": true,
+      "score": null,
+      "winner": false
+     },
+     "venue": "The City Ground",
+     "city": "Nottingham, England",
+     "tv": [],
+     "status": "STATUS_SCHEDULED",
+     "statusText": "1/9 - 12:15 PM EST",
+     "finished": false
+    },
+    {
+     "id": "401882739",
+     "kickoff": "2027-01-09T15:00:00-05:00",
+     "date": "2027-01-09",
+     "timeKnown": true,
+     "competition": "Spanish LALIGA",
+     "home": {
+      "id": "86",
+      "name": "Real Madrid",
+      "abbr": "RMA",
+      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png",
+      "mine": true,
+      "score": null,
+      "winner": false
+     },
+     "away": {
+      "id": "1538",
+      "name": "Levante",
+      "abbr": "LEV",
+      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1538.png",
+      "mine": false,
+      "score": null,
+      "winner": false
+     },
+     "venue": "Santiago Bernabéu",
+     "city": "Madrid, Spain",
+     "tv": [
+      "ESPN+"
+     ],
+     "status": "STATUS_SCHEDULED",
+     "statusText": "1/9 - 3:00 PM EST",
+     "finished": false
+    },
+    {
+     "id": "401938981",
+     "kickoff": "2027-01-09T15:00:00-05:00",
+     "date": "2027-01-09",
+     "timeKnown": true,
+     "competition": "English FA Cup",
+     "home": {
+      "id": "324",
+      "name": "Exeter City",
+      "abbr": "EXE",
+      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/324.png",
+      "mine": false,
+      "score": null,
+      "winner": false
+     },
+     "away": {
+      "id": "382",
+      "name": "Manchester City",
+      "abbr": "MNC",
+      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png",
+      "mine": true,
+      "score": null,
+      "winner": false
+     },
+     "venue": "St James Park",
+     "city": "Exeter, England",
+     "tv": [],
+     "status": "STATUS_SCHEDULED",
+     "statusText": "1/9 - 3:00 PM EST",
+     "finished": false
+    },
+    {
+     "id": "401938986",
+     "kickoff": "2027-01-10T11:30:00-05:00",
+     "date": "2027-01-10",
+     "timeKnown": true,
+     "competition": "English FA Cup",
+     "home": {
+      "id": "363",
+      "name": "Chelsea",
+      "abbr": "CHE",
+      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/363.png",
+      "mine": true,
+      "score": null,
+      "winner": false
+     },
+     "away": {
+      "id": "360",
+      "name": "Manchester United",
+      "abbr": "MAN",
+      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
+      "mine": true,
+      "score": null,
+      "winner": false
+     },
+     "venue": "Stamford Bridge",
+     "city": "London, England",
+     "tv": [],
+     "status": "STATUS_SCHEDULED",
+     "statusText": "1/10 - 11:30 AM EST",
      "finished": false
     }
    ]
